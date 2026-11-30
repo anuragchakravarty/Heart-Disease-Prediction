@@ -123,71 +123,11 @@ Heart-Disease-Prediction/
 ├── Dataset/
 │   ├── values.csv
 │   └── labels.csv
-├── Instructions/
-│   ├── PRCP-1016-HeartDieseasePred.docx
-│   └── description.docx
 ├── Heart_Disease_Prediction.ipynb
 ├── heart_disease_pipeline.pkl
 ├── requirements.txt
 └── README.md
 ```
-
-## Installation and Usage
-
-### 1. Clone the repository
-
-```bash
-git clone https://github.com/anuragchakravarty/Heart-Disease-Prediction.git
-cd Heart-Disease-Prediction
-```
-
-### 2. Install dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
-### 3. Run the notebook
-
-```bash
-jupyter notebook Heart_Disease_Prediction.ipynb
-```
-
-Open the notebook and run the cells in order. Ensure the CSV paths point to `Dataset/values.csv` and `Dataset/labels.csv`, and the model output path points to `heart_disease_pipeline.pkl` in the project directory.
-
-### 4. Load the saved pipeline
-
-```python
-import joblib
-import pandas as pd
-
-model = joblib.load('heart_disease_pipeline.pkl')
-
-# Illustrative input for an educational prediction
-patient = pd.DataFrame([{
-    'age': 55,
-    'sex': 1,
-    'chest_pain_type': 3,
-    'resting_blood_pressure': 145,
-    'serum_cholesterol_mg_per_dl': 250,
-    'fasting_blood_sugar_gt_120_mg_per_dl': 0,
-    'resting_ekg_results': 1,
-    'max_heart_rate_achieved': 140,
-    'exercise_induced_angina': 1,
-    'oldpeak_eq_st_depression': 2.3,
-    'slope_of_peak_exercise_st_segment': 2,
-    'num_major_vessels': 1,
-    'thal': 'reversible_defect'
-}])
-
-prediction = model.predict(patient)[0]
-probability = model.predict_proba(patient)[0]
-
-print('Predicted class:', prediction)
-print('Model-estimated probability of class 1:', probability[1])
-```
-
-The saved pipeline accepts 13 raw features and automatically transforms them into the 16 processed features required by the final classifier. Use compatible library versions and load only trusted serialized model files.
 
 ## Limitations
 
