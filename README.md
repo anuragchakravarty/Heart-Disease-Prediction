@@ -4,20 +4,24 @@
 ![Jupyter](https://img.shields.io/badge/Jupyter-F37626?logo=jupyter&logoColor=white)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?logo=scikitlearn&logoColor=white)
 ![Pandas](https://img.shields.io/badge/Pandas-150458?logo=pandas&logoColor=white)
+![NumPy](https://img.shields.io/badge/NumPy-013243?logo=numpy&logoColor=white)
 ![Machine Learning](https://img.shields.io/badge/Machine%20Learning-Classification-blue)
 
 ## Project Overview
 
-An end-to-end machine learning project for predicting the presence of heart disease using patient health and cardiovascular measurements. The project compares six classification algorithms using both original preprocessed features and PCA-reduced features, with model selection based on stratified cross-validation.
+An end-to-end machine learning project designed to predict the presence of heart disease using patient health and cardiovascular measurements.
 
-**Project ID:** PRCP-1016 — DataMites Capstone  
-**Final model:** Logistic Regression (original preprocessed features)  
-**Test accuracy:** 88.89% | **Test recall:** 93.75% | **Test ROC-AUC:** 94.69%
+The project compares six classification algorithms using both original preprocessed features and PCA-reduced features, with model selection based on stratified cross-validation.
+
+**Final Model:** Logistic Regression (Original Preprocessed Features)
+
+**Test Accuracy:** 88.89% | **Test Recall:** 93.75% | **Test ROC-AUC:** 94.69%
 
 ## Project Objectives
 
 - Perform data analysis to understand patient characteristics and data quality.
 - Build and compare machine learning models for binary classification.
+- Evaluate the impact of dimensionality reduction using PCA.
 - Select a suitable model based on cross-validation performance.
 - Provide hospital recommendations and document challenges and limitations.
 - Save the trained preprocessing and classification pipeline for future application development.
@@ -28,13 +32,13 @@ The dataset originates from the DrivenData [Machine Learning with a Heart](https
 
 | Attribute | Details |
 |---|---|
-| Patient records | 180 |
-| Raw predictor features | 13 |
-| Preprocessed features | 16 |
-| PCA components | 13 |
-| Target variable | `heart_disease_present` |
-| Class 0 | 100 records (55.56%) — No heart disease |
-| Class 1 | 80 records (44.44%) — Heart disease present |
+| Patient Records | 180 |
+| Raw Predictor Features | 13 |
+| Preprocessed Features | 16 |
+| PCA Components | 13 |
+| Target Variable | `heart_disease_present` |
+| Class 0 | 100 records (55.56%) — No Heart Disease |
+| Class 1 | 80 records (44.44%) — Heart Disease Present |
 
 The predictors include age, sex, resting blood pressure, serum cholesterol, chest pain type, maximum heart rate, ECG results, and other cardiovascular measurements.
 
@@ -54,8 +58,8 @@ flowchart TD
     G --> H
     H --> I[5-Fold Stratified Cross-Validation]
     I --> J[Final Model Selection]
-    J --> K[Final Evaluation]
-    K --> L[Saved Model Pipeline]
+    J --> K[Final Model Evaluation]
+    K --> L[Model Serialization]
 ```
 
 ## Data Analysis and Preprocessing
@@ -68,7 +72,7 @@ flowchart TD
 - Yeo-Johnson transformation for skewed numerical features.
 - One-Hot Encoding for categorical variables and passthrough for binary variables.
 - PCA reduced 16 processed features to 13 components, retaining approximately **97.09%** of variance on the training data.
-- Preprocessing and PCA were incorporated into pipelines for cross-validation to avoid leakage between training and validation folds.
+- Preprocessing and PCA were incorporated into pipelines for cross-validation to avoid data leakage between training and validation folds.
 
 ## Machine Learning Algorithms
 
@@ -77,26 +81,26 @@ flowchart TD
 3. Random Forest
 4. K-Nearest Neighbors (KNN)
 5. Support Vector Machine (SVM)
-6. XGBoost
+6. Extreme Gradient Boosting (XGBoost)
 
-Each algorithm was evaluated using both feature sets, resulting in 12 configurations. Models were ranked by mean F1-score from 5-fold stratified cross-validation.
+Each algorithm was evaluated using both feature sets, resulting in 12 model configurations. Models were ranked by mean F1-score from 5-fold stratified cross-validation.
 
 ## Model Comparison
 
-| Algorithm | Original features — CV F1 | PCA features — CV F1 |
+| Algorithm | Original Features — CV F1 | PCA Features — CV F1 |
 |---|---:|---:|
 | **Logistic Regression** | **79.89%** | 77.55% |
 | Random Forest | 77.78% | 76.55% |
 | XGBoost | 76.69% | 75.92% |
-| SVM | 75.22% | 75.42% |
+| Support Vector Machine | 75.22% | 75.42% |
 | Decision Tree | 71.62% | 72.20% |
-| KNN | 71.53% | 71.46% |
+| K-Nearest Neighbors | 71.53% | 71.46% |
 
-**Logistic Regression with original preprocessed features** achieved the highest mean cross-validation F1-score and was selected as the final model.
+**Logistic Regression with Original Preprocessed Features** achieved the highest mean cross-validation F1-score and was selected as the final model.
 
 ### Final Model Performance
 
-| Evaluation Metric | Cross-Validation (mean) | Test Dataset |
+| Evaluation Metric | Cross-Validation (Mean) | Test Dataset |
 |---|---:|---:|
 | Accuracy | 82.66% | 88.89% |
 | Precision | 85.70% | 83.33% |
@@ -104,17 +108,25 @@ Each algorithm was evaluated using both feature sets, resulting in 12 configurat
 | F1-Score | 79.89% | 88.24% |
 | ROC-AUC | 87.09% | 94.69% |
 
-The model correctly identified 15 of the 16 heart disease cases in the test dataset. These results are exploratory because the same test dataset was previously used for model comparisons.
+The model correctly identified **15 out of 16 heart disease cases** in the test dataset, demonstrating promising predictive performance, particularly in recall.
+
+These results are exploratory because the same test dataset was previously used for model comparisons.
+
+The final model was serialized using Joblib along with its complete preprocessing pipeline for future application development.
 
 ## Technology Stack
 
-- **Language:** Python
-- **Data analysis:** Pandas, NumPy
-- **Visualization:** Matplotlib, Seaborn
-- **Machine learning:** scikit-learn, XGBoost
-- **Model serialization:** Joblib
-- **Development environment:** Jupyter Notebook
-- **Planned application:** Streamlit
+| Category | Technologies |
+|---|---|
+| Programming Language | Python |
+| Data Analysis | Pandas, NumPy |
+| Data Visualization | Matplotlib, Seaborn |
+| Machine Learning | scikit-learn, XGBoost |
+| Dimensionality Reduction | PCA |
+| Model Validation | Stratified K-Fold Cross-Validation |
+| Model Serialization | Joblib |
+| Development Environment | Jupyter Notebook |
+| Planned Web Application | Streamlit |
 
 ## Repository Structure
 
@@ -132,16 +144,19 @@ Heart-Disease-Prediction/
 ## Limitations
 
 - The dataset contains only 180 patient records.
-- Generalization to other patient populations has not been established.
+- The limited dataset size may affect model generalization.
+- Model performance may vary across different patient populations.
 - The test dataset was previously used for exploratory model comparisons.
 - External clinical validation is necessary before real-world medical use.
 
 ## Future Scope
 
-- Develop an interactive Streamlit application for entering patient features and displaying model predictions.
+- Develop an interactive and user-friendly web application using Streamlit.
+- Integrate the trained machine learning pipeline for real-time predictions.
+- Display prediction results and model-estimated probabilities through interactive visualizations.
 - Deploy the application on Streamlit Community Cloud.
-- Explore Explainable AI (XAI) techniques such as SHAP.
-- Evaluate the model using larger, more diverse datasets.
+- Implement Explainable AI (XAI) techniques such as SHAP to improve model interpretability.
+- Evaluate and improve model performance using larger and more diverse datasets.
 
 ## Disclaimer
 
@@ -149,5 +164,6 @@ This project is intended for educational and demonstration purposes only. Model 
 
 ## Author
 
-**Anurag Chakravarty**  
-[GitHub](https://github.com/anuragchakravarty)
+**Anurag Chakravarty**
+
+[![GitHub](https://img.shields.io/badge/GitHub-181717?logo=github&logoColor=white)](https://github.com/anuragchakravarty)
