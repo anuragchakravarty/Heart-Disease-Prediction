@@ -28,8 +28,6 @@ The project compares six classification algorithms using both original preproces
 
 ## Dataset
 
-The dataset originates from the DrivenData [Machine Learning with a Heart](https://www.drivendata.org/competitions/54/machine-learning-with-a-heart/page/107/) project.
-
 | Attribute | Details |
 |---|---|
 | Patient Records | 180 |
