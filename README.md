@@ -166,4 +166,4 @@ This project is intended for educational and demonstration purposes only. Model 
 
 **Anurag Chakravarty**
 
-[![GitHub](https://img.shields.io/badge/GitHub-181717?logo=github&logoColor=white)](https://github.com/anuragchakravarty)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/anurag-chakravarty/)
